@@ -40,8 +40,28 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 }
 
-createRoot(document.getElementById('root')!).render(
-  <AppErrorBoundary>
-    <App />
-  </AppErrorBoundary>,
-);
+const rootEl = document.getElementById('root')!;
+
+function renderBootFallback(message: string) {
+  if (!rootEl || rootEl.childElementCount > 0) return;
+  rootEl.innerHTML =
+    '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#1b1410;font-family:sans-serif;">' +
+    '<div style="max-width:420px;width:100%;background:#fbf2dc;color:#24170f;border:4px solid #2b1d14;padding:20px;text-align:center;">' +
+    '<h1 style="font-size:16px;margin:0 0 8px 0;color:#8f4a07;">Terjadi Kendala Memuat Game</h1>' +
+    `<p style="font-size:13px;margin:0;color:#4a3323;word-break:break-word;">${message.replace(/[<>&]/g, '')}</p>` +
+    '</div></div>';
+}
+
+window.addEventListener('error', (event) => {
+  renderBootFallback(event.message || 'Kesalahan memuat aplikasi.');
+});
+
+try {
+  createRoot(rootEl).render(
+    <AppErrorBoundary>
+      <App />
+    </AppErrorBoundary>,
+  );
+} catch (err) {
+  renderBootFallback(err instanceof Error ? err.message : String(err));
+}

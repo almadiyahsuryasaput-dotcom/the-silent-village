@@ -4,33 +4,43 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
   return {
+    // Gunakan './' pada build produksi agar aset JS/CSS tetap termuat di sub-path
+    // GitHub Pages (/the-silent-village/), variasi huruf besar/kecil nama repo, maupun root '/'.
+    base: command === 'serve' ? '/' : './',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Menambahkan .nojekyll dan 404.html di dist/ untuk kompatibilitas penuh GitHub Pages.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'github-pages-static-files',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          if (fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          fs.writeFileSync(path.resolve(distDir, '.nojekyll'), '');
+          const indexHtml = path.resolve(distDir, 'index.html');
+          const fallbackHtml = path.resolve(distDir, '404.html');
+          if (fs.existsSync(indexHtml)) {
+            fs.copyFileSync(indexHtml, fallbackHtml);
           }
         },
       },
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
