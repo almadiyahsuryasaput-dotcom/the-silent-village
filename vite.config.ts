@@ -6,9 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(({command}) => {
   return {
-    // Gunakan './' pada build produksi agar aset JS/CSS tetap termuat di sub-path
-    // GitHub Pages (/the-silent-village/), variasi huruf besar/kecil nama repo, maupun root '/'.
-    base: command === 'serve' ? '/' : './',
+    // Gunakan '/the-silent-village/' pada build produksi untuk GitHub Pages,
+    // dan '/' saat mode dev server agar preview tetap berjalan di root URL.
+    base: command === 'serve' ? '/' : '/the-silent-village/',
     plugins: [
       react(),
       tailwindcss(),
