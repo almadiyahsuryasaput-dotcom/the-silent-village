@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AdventureSelect } from './components/AdventureSelect';
 import { BisindoDictionary } from './components/BisindoDictionary';
+import { DeveloperScreen } from './components/DeveloperScreen';
 import { GameplayHud } from './components/GameplayHud';
 import { HowToPlay } from './components/HowToPlay';
 import { MainMenu } from './components/MainMenu';
@@ -321,6 +322,10 @@ export default function App() {
           onResetProgress={handleResetProgress}
           onBack={() => setRoute('menu')}
         />
+      )}
+
+      {route === 'credits' && (
+        <DeveloperScreen onBack={() => setRoute('menu')} />
       )}
 
       {route === 'gameplay' && (

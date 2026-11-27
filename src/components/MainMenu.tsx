@@ -4,6 +4,7 @@ import {
   HelpCircle,
   Settings,
   Shirt,
+  Users,
 } from 'lucide-react';
 import { PlayerProgress, ScreenRoute, XpGainEvent } from '../game/types';
 import { XpBadge } from './XpBadge';
@@ -91,10 +92,16 @@ export function MainMenu({ progress, recentGains, onNavigate }: MainMenuProps) {
       subtitle: 'Audio gamelan, kualitas grafis 3D, sensitivitas & reset progres',
       icon: Settings,
     },
+    {
+      route: 'credits',
+      title: 'Pengembang Game',
+      subtitle: 'Tim pengembang: Almadiyah, Ulliya & Septia',
+      icon: Users,
+    },
   ];
 
   return (
-    <div className="relative z-10 w-full h-full flex flex-col justify-between p-5 md:p-8 pointer-events-none">
+    <div className="relative z-10 w-full h-full flex flex-col justify-between p-4 md:p-7 pointer-events-none">
       {/* Top Bar: Title Screen back button + XP Counter */}
       <div className="flex items-center justify-between gap-4 pointer-events-auto">
         <button
@@ -113,20 +120,20 @@ export function MainMenu({ progress, recentGains, onNavigate }: MainMenuProps) {
       </div>
 
       {/* Left-aligned Pixel RPG Menu Rail leaving right 3D village panorama open */}
-      <div className="my-auto w-full max-w-[460px] flex flex-col gap-3 pointer-events-auto">
-        <div className="pixel-box-tight px-5 py-3.5">
+      <div className="my-auto w-full max-w-[460px] flex flex-col gap-2.5 pointer-events-auto">
+        <div className="pixel-box-tight px-4 py-3">
           <h1
             className="font-display font-bold text-lg md:text-xl text-[#24170f] leading-snug"
             style={{ textShadow: '2px 2px 0 #d9a13b' }}
           >
             THE SILENT VILLAGE
           </h1>
-          <p className="text-xs md:text-sm font-bold text-[#7c4308] mt-1">
+          <p className="text-xs md:text-sm font-bold text-[#7c4308] mt-0.5">
             A Journey Through Indonesian Culture · Menu Utama
           </p>
         </div>
 
-        <nav className="flex flex-col gap-2.5" aria-label="Menu Utama">
+        <nav className="flex flex-col gap-2" aria-label="Menu Utama">
           {menuItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -138,12 +145,12 @@ export function MainMenu({ progress, recentGains, onNavigate }: MainMenuProps) {
                   soundEngine.playClick();
                   onNavigate(item.route);
                 }}
-                className={`group text-left px-4 py-3 cursor-pointer flex items-center gap-3.5 ${
+                className={`group text-left px-3.5 py-2.5 cursor-pointer flex items-center gap-3 ${
                   item.primary ? 'pixel-btn-primary' : 'pixel-btn-cream'
                 }`}
               >
                 <div
-                  className={`w-10 h-10 pixel-icon-frame flex items-center justify-center shrink-0 ${
+                  className={`w-9 h-9 pixel-icon-frame flex items-center justify-center shrink-0 ${
                     item.primary
                       ? 'bg-[#f7ebd0] text-[#24170f]'
                       : 'bg-[#ead7ad] text-[#7c4308] group-hover:bg-[#f0b840] group-hover:text-[#24170f]'
@@ -152,14 +159,14 @@ export function MainMenu({ progress, recentGains, onNavigate }: MainMenuProps) {
                   {item.useMcAvatar ? (
                     <AlexCreamPixelAvatar />
                   ) : (
-                    Icon && <Icon className="w-5 h-5" />
+                    Icon && <Icon className="w-4 h-4" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-display font-bold text-sm leading-tight text-[#24170f]">
                     {item.title}
                   </div>
-                  <div className="text-xs mt-1 truncate font-medium text-[#593f2b]">
+                  <div className="text-xs mt-0.5 truncate font-medium text-[#593f2b]">
                     {item.subtitle}
                   </div>
                 </div>

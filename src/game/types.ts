@@ -6,6 +6,7 @@ export type ScreenRoute =
   | 'wardrobe'
   | 'dictionary'
   | 'settings'
+  | 'credits'
   | 'gameplay';
 
 export type GraphicsQuality = 'low' | 'medium' | 'high';
